@@ -52,19 +52,19 @@ function Posts({ defaultGroupId }: { defaultGroupId: string | null }) {
       />
       <div className="grid gap-3">
         {posts.map((post) => (
-          <Link key={post.id} href={`/posts/${post.id}`} className="rounded-lg border border-stone-200 bg-white p-5 hover:bg-stone-50">
+          <Link key={post.id} href={`/posts/${post.id}`} className="rounded-lg border border-stone-200 bg-white p-6 hover:bg-stone-50">
             <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
               <div>
                 <h2 className="text-lg font-semibold">{post.title}</h2>
-                <div className="mt-2 text-sm text-stone-500">
+                <div className="mt-2 text-base text-stone-700">
                   {post.profiles?.display_name ?? "작성자"} · {post.category ?? "기타"}
                 </div>
               </div>
-              <div className="text-sm text-stone-500">{formatDate(post.created_at)}</div>
+              <div className="text-base text-stone-700">{formatDate(post.created_at)}</div>
             </div>
           </Link>
         ))}
-        {!posts.length ? <div className="rounded-lg border border-stone-200 bg-white p-5 text-sm text-stone-500">아직 제출된 글이 없습니다.</div> : null}
+        {!posts.length ? <div className="rounded-lg border border-stone-200 bg-white p-5 text-base text-stone-700">아직 제출된 글이 없습니다.</div> : null}
       </div>
     </>
   );

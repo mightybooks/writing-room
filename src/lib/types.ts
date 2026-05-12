@@ -1,5 +1,6 @@
 export type Role = "admin" | "member";
 export type VoteStatus = "가능" | "어려움" | "애매함";
+export type PollStatus = "open" | "decided" | "notified" | "closed";
 export type AttendanceStatus = "참석" | "지각" | "결석" | "사전 연락" | "면제";
 export type LedgerType = "월 회비" | "지각 벌금" | "결석 벌금" | "기타";
 export type LedgerStatus = "납부" | "미납" | "면제" | "확인 필요";
@@ -20,6 +21,10 @@ export type Group = {
   id: string;
   name: string;
   description: string | null;
+  bank_name: string | null;
+  bank_account: string | null;
+  bank_holder: string | null;
+  payment_note: string | null;
   created_at: string;
 };
 
@@ -53,7 +58,11 @@ export type Poll = {
   title: string;
   description: string | null;
   created_by: string | null;
-  status: "open" | "closed";
+  status: PollStatus;
+  decided_option_id: string | null;
+  notice: string | null;
+  decided_at: string | null;
+  notified_at: string | null;
   created_at: string;
 };
 

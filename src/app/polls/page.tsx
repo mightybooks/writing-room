@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppShell, PageHeader } from "@/components/AppShell";
 import { Loading } from "@/components/Loading";
-import { formatDate } from "@/lib/constants";
+import { formatDate, pollStatusLabels } from "@/lib/constants";
 import { supabase } from "@/lib/supabase";
 import type { Poll } from "@/lib/types";
 
@@ -46,12 +46,12 @@ function Polls({ defaultGroupId, isAdmin }: { defaultGroupId: string | null; isA
           <Link key={poll.id} href={`/polls/${poll.id}`} className="rounded-lg border border-stone-200 bg-white p-5 hover:bg-stone-50">
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-lg font-semibold">{poll.title}</h2>
-              <span className={`rounded px-2 py-1 text-xs ${poll.status === "open" ? "bg-emerald-100 text-emerald-700" : "bg-stone-100 text-stone-500"}`}>
-                {poll.status === "open" ? "진행 중" : "종료됨"}
+              <span className={`rounded px-3 py-1.5 text-sm font-medium ${poll.status === "open" ? "bg-emerald-100 text-emerald-800" : "bg-stone-100 text-stone-800"}`}>
+                {pollStatusLabels[poll.status]}
               </span>
             </div>
-            <p className="line-clamp-2 text-sm leading-6 text-stone-500">{poll.description ?? "설명 없음"}</p>
-            <div className="mt-4 text-sm text-stone-400">{formatDate(poll.created_at)}</div>
+            <p className="line-clamp-2 text-base leading-7 text-stone-700">{poll.description ?? "설명 없음"}</p>
+            <div className="mt-4 text-base text-stone-600">{formatDate(poll.created_at)}</div>
           </Link>
         ))}
         {!polls.length ? <div className="rounded-lg border border-stone-200 bg-white p-5 text-sm text-stone-500">아직 투표가 없습니다.</div> : null}

@@ -32,10 +32,12 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
 
 1. Supabase Dashboard에서 Email/Password Auth를 활성화합니다.
 2. SQL Editor에서 [supabase/migrations/001_init.sql](supabase/migrations/001_init.sql)을 실행합니다.
-3. Auth에서 사용자 계정을 만들거나 앱의 가입 화면을 사용합니다.
-4. `profiles`에 사용자 프로필이 있는지 확인합니다.
-5. 운영자 계정은 `profiles.role`을 `admin`으로 변경합니다.
-6. 기본 `groups`의 `id`와 운영자/회원의 `profiles.id`를 사용해 `group_members`에 멤버를 추가합니다.
+3. v0.2 개선을 적용하려면 [supabase/migrations/002_poll_and_group_settings.sql](supabase/migrations/002_poll_and_group_settings.sql)을 이어서 실행합니다.
+4. Auth에서 사용자 계정을 만들거나 앱의 가입 화면을 사용합니다.
+5. `profiles`에 사용자 프로필이 있는지 확인합니다.
+6. 운영자 계정은 `profiles.role`을 `admin`으로 변경합니다.
+7. 기본 `groups`의 `id`와 운영자/회원의 `profiles.id`를 사용해 `group_members`에 멤버를 추가합니다.
+8. 운영자는 `/admin/settings`에서 회비 납부 계좌 안내를 입력할 수 있습니다.
 
 ## 개발 서버
 
@@ -58,9 +60,13 @@ npm run build
 - 글 목록, 작성, 상세, 본인 글 수정, 숨김 처리
 - 인쇄용 글 보기와 브라우저 인쇄
 - 투표 목록, 상세, 가능/어려움/애매함 응답
+- 투표 결정, 공지문 저장, 공지 완료, 종료 처리
 - 운영자 투표 생성
 - 운영자 모임 회차 생성 및 출석 체크
 - 운영자 정산 기록 추가 및 목록 확인
+- 마이페이지 회비 납부 계좌 안내
+- 글 상세/인쇄 화면 글자 크기 조절
+- 노안 친화형 가독성 1차 개선
 
 ## MVP 제외 기능
 

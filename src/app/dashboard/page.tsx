@@ -90,9 +90,9 @@ function Dashboard({ profile, defaultGroupId }: { profile: Profile; defaultGroup
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <ListPanel title="최근 제출 글" href="/posts">
           {data.posts.map((post) => (
-            <Link key={post.id} href={`/posts/${post.id}`} className="block rounded-md border border-stone-200 p-4 hover:bg-stone-50">
-              <div className="font-medium">{post.title}</div>
-              <div className="mt-2 text-sm text-stone-500">
+            <Link key={post.id} href={`/posts/${post.id}`} className="block rounded-md border border-stone-200 p-5 hover:bg-stone-50">
+              <div className="text-base font-medium">{post.title}</div>
+              <div className="mt-2 text-base text-stone-700">
                 {post.profiles?.display_name ?? "작성자"} · {formatDate(post.created_at)}
               </div>
             </Link>
@@ -100,9 +100,9 @@ function Dashboard({ profile, defaultGroupId }: { profile: Profile; defaultGroup
         </ListPanel>
         <ListPanel title="진행 중인 투표" href="/polls">
           {data.polls.map((poll) => (
-            <Link key={poll.id} href={`/polls/${poll.id}`} className="block rounded-md border border-stone-200 p-4 hover:bg-stone-50">
-              <div className="font-medium">{poll.title}</div>
-              <div className="mt-2 text-sm text-stone-500">{formatDate(poll.created_at)}</div>
+            <Link key={poll.id} href={`/polls/${poll.id}`} className="block rounded-md border border-stone-200 p-5 hover:bg-stone-50">
+              <div className="text-base font-medium">{poll.title}</div>
+              <div className="mt-2 text-base text-stone-700">{formatDate(poll.created_at)}</div>
             </Link>
           ))}
         </ListPanel>
@@ -114,7 +114,7 @@ function Dashboard({ profile, defaultGroupId }: { profile: Profile; defaultGroup
 function SummaryCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg border border-stone-200 bg-white p-5">
-      <div className="text-sm text-stone-500">{label}</div>
+      <div className="text-base text-stone-700">{label}</div>
       <div className="mt-3 text-2xl font-semibold">{value}</div>
     </div>
   );
@@ -125,11 +125,11 @@ function ListPanel({ title, href, children }: { title: string; href: string; chi
     <section className="rounded-lg border border-stone-200 bg-white p-5">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-semibold">{title}</h2>
-        <Link href={href} className="text-sm text-stone-500 hover:text-stone-950">
+        <Link href={href} className="text-base text-stone-700 hover:text-stone-950">
           전체 보기
         </Link>
       </div>
-      <div className="space-y-3">{children || <div className="text-sm text-stone-500">아직 항목이 없습니다.</div>}</div>
+      <div className="space-y-3">{children || <div className="text-base text-stone-700">아직 항목이 없습니다.</div>}</div>
     </section>
   );
 }

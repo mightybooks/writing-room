@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AppShell, PageHeader } from "@/components/AppShell";
 import { Loading } from "@/components/Loading";
 import { Notice } from "@/components/Notice";
+import { PostFontControls, usePostFontSize } from "@/components/PostFontControls";
 import { formatDate } from "@/lib/constants";
 import { supabase } from "@/lib/supabase";
 import type { Post, Profile } from "@/lib/types";
@@ -23,6 +24,7 @@ function PostDetail({ profile }: { profile: Profile }) {
   const router = useRouter();
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
+  const { fontSize, updateFontSize } = usePostFontSize();
 
   useEffect(() => {
     async function load() {
@@ -69,10 +71,11 @@ function PostDetail({ profile }: { profile: Profile }) {
           </div>
         }
       />
-      <article className="rounded-lg border border-stone-200 bg-white p-5 md:p-8">
-        <div className="whitespace-pre-wrap text-base leading-8 text-stone-900">{post.content}</div>
+      <PostFontControls value={fontSize} onChange={updateFontSize} className="mb-4 rounded-lg border border-stone-200 bg-white p-4" />
+      <article className="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
+        <div className="whitespace-pre-wrap leading-loose text-stone-950" style={{ fontSize }}>{post.content}</div>
       </article>
-      <div className="mt-5 rounded-lg border border-stone-200 bg-stone-50 p-4 text-sm leading-6 text-stone-600">
+      <div className="mt-5 rounded-lg border border-stone-200 bg-stone-50 p-5 text-base leading-7 text-stone-800">
         피드백 기능은 추후 추가 예정입니다. 현재 합평은 모임 진행 중 구두 또는 별도 채널에서 진행합니다.
       </div>
     </>

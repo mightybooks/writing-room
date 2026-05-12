@@ -110,7 +110,7 @@ export function AppShell({
   if (requireAdmin && profile.role !== "admin") {
     return (
       <main className="mx-auto w-full max-w-2xl px-4 py-10">
-        <div className="rounded-lg border border-stone-200 bg-white p-5 text-sm text-stone-600">
+        <div className="rounded-lg border border-stone-200 bg-white p-5 text-base text-stone-800">
           운영자만 접근할 수 있는 화면입니다.
         </div>
       </main>
@@ -122,27 +122,27 @@ export function AppShell({
       <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between">
           <Link href="/dashboard" className="space-y-1">
-            <div className="text-xl font-semibold">글 작업실</div>
-            <div className="text-sm text-stone-500">사적 글쓰기 모임을 위한 폐쇄형 작업실</div>
+            <div className="text-2xl font-semibold">글 작업실</div>
+            <div className="text-base text-stone-700">사적 글쓰기 모임을 위한 폐쇄형 작업실</div>
           </Link>
-          <div className="flex items-center gap-3 text-sm">
-            <span className="hidden text-stone-500 sm:inline">{profile.display_name}</span>
+          <div className="flex items-center gap-3 text-base">
+            <span className="hidden text-stone-700 sm:inline">{profile.display_name}</span>
             <button
               onClick={signOut}
-              className="rounded-md border border-stone-300 px-3 py-2 text-stone-700 hover:bg-stone-100"
+              className="min-h-10 rounded-md border border-stone-300 px-4 py-2.5 text-stone-800 hover:bg-stone-100"
             >
               로그아웃
             </button>
           </div>
         </div>
-        <nav className="mx-auto flex w-full max-w-6xl gap-2 overflow-x-auto px-4 pb-4 text-sm">
+        <nav className="mx-auto flex w-full max-w-6xl gap-2 overflow-x-auto px-4 pb-4 text-base">
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-md px-3 py-2 ${
+                className={`min-h-10 rounded-md px-4 py-2.5 ${
                   active ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"
                 }`}
               >
@@ -170,7 +170,7 @@ export function PageHeader({
     <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         <h1 className="text-2xl font-semibold tracking-normal text-stone-950 md:text-3xl">{title}</h1>
-        {description ? <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p> : null}
+        {description ? <p className="mt-2 text-base leading-7 text-stone-700">{description}</p> : null}
       </div>
       {action}
     </div>
